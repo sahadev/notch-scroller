@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+dist/
+src-tauri/target/
+*.log
+*.lock
+
+# Tauri build outputs
+src-tauri/target/
+src-tauri/WixTools/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
