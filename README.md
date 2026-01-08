@@ -1,46 +1,45 @@
-# AgentTopbar
+# NotchScroller
 
 <p align="center">
-  <strong>Cross-platform AI coding assistant telemetry display for macOS and Windows</strong>
+  <strong>Dynamic text scroller for MacBook notch area and Windows top bar</strong>
 </p>
 
 ---
 
-## What is AgentTopbar?
+## What is NotchScroller?
 
-AgentTopbar is a modern desktop application built with **Tauri** that displays real-time telemetry from AI coding assistants like **Claude Code** and **OpenAI Codex**. It shows tool calls, token usage, and activity status in a sleek overlay window positioned at the top of your screen (in the notch area on MacBooks with notch, or top-center on other devices).
+NotchScroller is a lightweight desktop application built with **Tauri** that displays scrolling text in the MacBook notch area (or top-center on Windows). Perfect for displaying important information, notifications, status updates, or any custom messages right where you can always see them.
 
 ## Features
 
-### 🎯 **Real-Time Tool Tracking**
-- See every tool call as it happens (file reads, edits, shell commands, etc.)
-- Visual indicators for active operations
-- Tool execution duration tracking
+### 📜 **Smooth Text Scrolling**
+- Marquee-style text animation in the notch area
+- Configurable scroll speed and direction
+- Auto-expand on hover to show more content
+- Click to toggle expanded/collapsed views
 
-### 📊 **Token & Cost Monitoring**
-- Track input/output token usage in real-time
-- Monitor cache hits (cache read tokens)
-- Estimated cost tracking
-
-### 🎨 **Source-Aware Design**
-- **Orange** indicator for Claude Code
-- **Blue** indicator for Codex
-- Visual distinction at a glance
+### 🎨 **Customizable Display**
+- Custom text colors and styles
+- Source-aware color coding support
+- Smooth animations with Framer Motion
+- Transparent overlay design
 
 ### 💻 **Cross-Platform Support**
-- **macOS**: Displays in the notch area (MacBook Pro 14"/16" 2021+) or top-center
+- **macOS**: Intelligently positions in the notch area (MacBook Pro 14"/16" 2021+) or top-center
 - **Windows**: Displays at top-center of screen
+- Automatic notch detection on supported devices
 
 ### ⚡ **Lightweight & Native**
 - Built with Tauri + Rust for minimal resource usage (~3-5MB)
 - Fast, efficient, and battery-friendly
-- Transparent overlay with smooth animations
+- Always-on-top overlay window
+- No performance impact on your system
 
-### ⚙️ **Configurable**
-- Show/hide token counts
-- Show/hide cost estimates
-- Filter by source (Claude Code/Codex)
-- Customizable OTLP port
+### ⚙️ **Flexible Input**
+- HTTP API for updating text content
+- OTLP endpoint support for telemetry data
+- Real-time content updates
+- Configurable server port
 
 ## Tech Stack
 
@@ -62,8 +61,8 @@ AgentTopbar is a modern desktop application built with **Tauri** that displays r
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd agent-topbar
+git clone https://github.com/yourusername/notch-scroller.git
+cd notch-scroller
 
 # Install frontend dependencies
 npm install
@@ -77,36 +76,41 @@ npm run tauri:build
 
 ## Usage
 
-### Setup with Claude Code
+### Basic Usage
 
-Configure Claude Code to send telemetry to AgentTopbar:
+1. **Launch** - NotchScroller appears at the top of your screen
+2. **Hover** - Expand to see full content
+3. **Click** - Toggle expanded/collapsed view
+4. **Watch** - See your text scroll smoothly in the notch area
+
+### Updating Display Content
+
+**Option 1: Using the HTTP API**
+
+```bash
+# Update displayed text via POST request
+curl -X POST http://localhost:4318/api/text \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your scrolling message here"}'
+```
+
+**Option 2: Using OTLP endpoint**
+
+Configure your application to send OTLP logs:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4318"
 ```
 
-### Setup with Codex
+The scroller will automatically display relevant information from the logs.
 
-Add to your `~/.codex/config.toml`:
+### Use Cases
 
-```toml
-[analytics]
-enabled = true
-
-[otel]
-trace_exporter = "none"
-
-[otel.exporter.otlp-http]
-endpoint = "http://localhost:4318/v1/logs"
-protocol = "json"
-```
-
-### Using the Application
-
-1. **Launch** - AgentTopbar appears at the top of your screen
-2. **Hover** - Expand to see recent tool calls with details
-3. **Click** - Toggle expanded/collapsed view
-4. **Activity** - Watch real-time tool execution with visual feedback
+- **Status Updates**: Display build status, deployment progress, or CI/CD updates
+- **Notifications**: Show important alerts or reminders
+- **System Monitoring**: Display CPU, memory, or network usage
+- **Custom Messages**: Show any text you want in a persistent, visible location
+- **Productivity**: Display current task, timer, or focus session info
 
 ## Project Structure
 
@@ -115,10 +119,10 @@ agent-topbar/
 ├── src/                          # React frontend
 │   ├── components/               # UI components
 │   │   ├── NotchWindow.tsx       # Main window container
-│   │   ├── ClosedHeader.tsx      # Collapsed state header
+│   │   ├── ClosedHeader.tsx      # Collapsed state with scrolling text
 │   │   ├── ExpandedContent.tsx   # Expanded state content
-│   │   ├── ToolCallList.tsx      # Tool call list display
-│   │   └── StatsDisplay.tsx      # Token/cost statistics
+│   │   ├── ToolCallList.tsx      # Content list display
+│   │   └── StatsDisplay.tsx      # Status information
 │   ├── stores/
 │   │   └── telemetryStore.ts     # Zustand state management
 │   ├── types/
@@ -129,9 +133,9 @@ agent-topbar/
 ├── src-tauri/                    # Rust backend
 │   ├── src/
 │   │   ├── main.rs               # Tauri application entry
-│   │   ├── otlp_server.rs        # OTLP HTTP server (Axum)
+│   │   ├── otlp_server.rs        # HTTP server (Axum)
 │   │   ├── window_manager.rs     # Window positioning (notch detection)
-│   │   └── telemetry.rs          # Telemetry data structures
+│   │   └── telemetry.rs          # Data structures
 │   ├── Cargo.toml                # Rust dependencies
 │   └── tauri.conf.json           # Tauri configuration
 │
@@ -173,7 +177,7 @@ Builds are output to `src-tauri/target/release/bundle/`
 
 ### macOS Notch Detection
 
-AgentTopbar uses native macOS APIs to detect the notch:
+NotchScroller uses native macOS APIs to detect the notch:
 
 ```rust
 // Check for NSScreen.auxiliaryTopLeftArea
@@ -181,42 +185,40 @@ AgentTopbar uses native macOS APIs to detect the notch:
 // Otherwise -> position at top center
 ```
 
-### OTLP Server
+### HTTP Server
 
 The app runs an embedded HTTP server (Axum) listening on port 4318:
 
 ```
-POST /v1/logs    -> Parse OTLP log events
-POST /v1/metrics -> Parse OTLP metric events
+POST /v1/logs     -> Parse OTLP log events
+POST /v1/metrics  -> Parse OTLP metric events
+POST /api/text    -> Update displayed text directly
 ```
 
-Events are decoded from JSON format and processed to extract:
-- Tool names and execution status
-- Token counts (input/output/cache)
-- Timestamps and durations
-- Source identification (Claude Code vs Codex)
+Events are decoded from JSON format and processed to extract displayable content.
 
-### Event Flow
+### Data Flow
 
 ```
-AI Assistant (Claude/Codex)
-    ↓ OTLP HTTP
+External Source (API/OTLP)
+    ↓ HTTP
 Rust Backend (Axum Server)
     ↓ Parse & Process
 Tauri Event System
     ↓ IPC
 React Frontend (Zustand Store)
     ↓ Render
-UI Components
+Scrolling Text Display
 ```
 
 ## Configuration
 
-The app auto-starts the OTLP server on launch. Configuration options are available in the expanded view:
+The app auto-starts the HTTP server on launch. Configuration options:
 
-- **OTLP Port**: Default 4318 (configurable)
-- **Display Options**: Toggle token counts, costs, sources
-- **Source Filters**: Show/hide events from specific sources
+- **Server Port**: Default 4318 (configurable)
+- **Display Options**: Toggle text styles, colors, scroll speed
+- **Content Sources**: Configure what data to display
+- **Scroll Settings**: Adjust animation speed and direction
 
 ## Requirements
 
@@ -229,7 +231,7 @@ The app auto-starts the OTLP server on launch. Configuration options are availab
 
 ## Privacy
 
-AgentTopbar runs **100% locally**. No data is sent to external servers. It only receives telemetry from your local AI coding assistants via OTLP.
+NotchScroller runs **100% locally**. No data is sent to external servers. It only receives content via local HTTP API or OTLP endpoint.
 
 ## Contributing
 
