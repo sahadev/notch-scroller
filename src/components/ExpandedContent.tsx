@@ -20,26 +20,6 @@ export default function ExpandedContent() {
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold text-white">AgentTopbar</h2>
         <div className="flex items-center gap-2">
-          <button
-            onClick={handleStop}
-            className="p-1 hover:bg-white/10 rounded transition-colors"
-            title="Stop server"
-          >
-            <Square className="w-4 h-4 text-red-400" />
-          </button>
-          <button
-            onClick={clearHistory}
-            className="p-1 hover:bg-white/10 rounded transition-colors"
-            title="Clear history"
-          >
-            <X className="w-4 h-4 text-gray-400" />
-          </button>
-          <button
-            className="p-1 hover:bg-white/10 rounded transition-colors"
-            title="Settings"
-          >
-            <Settings className="w-4 h-4 text-gray-400" />
-          </button>
         </div>
       </div>
 
@@ -50,7 +30,6 @@ export default function ExpandedContent() {
       </div>
 
       {/* Stats footer */}
-      <StatsDisplay />
     </div>
   );
 }

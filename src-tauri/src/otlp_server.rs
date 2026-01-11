@@ -77,9 +77,10 @@ impl OtlpServer {
     }
 }
 
+#[axum::debug_handler]
 async fn handle_logs(
-    State(state): State<ServerState>,
     body: Bytes,
+    State(state): State<ServerState>,
 ) -> StatusCode {
     tracing::debug!("Received OTLP logs request, size: {} bytes", body.len());
 
@@ -99,9 +100,10 @@ async fn handle_logs(
     }
 }
 
+#[axum::debug_handler]
 async fn handle_metrics(
-    State(state): State<ServerState>,
     body: Bytes,
+    State(state): State<ServerState>,
 ) -> StatusCode {
     tracing::debug!("Received OTLP metrics request, size: {} bytes", body.len());
 
@@ -119,7 +121,7 @@ async fn handle_metrics(
     }
 }
 
-fn parse_otlp_logs(body: &[u8]) -> Result<Vec<TelemetryEvent>, Box<dyn std::error::Error>> {
+fn parse_otlp_logs(body: &[u8]) -> Result<Vec<TelemetryEvent>, Box<dyn std::error::Error + Send + Sync>> {
     // Try JSON parsing first
     let json: Value = serde_json::from_slice(body)?;
 
@@ -181,7 +183,7 @@ fn parse_log_record(record: &Value) -> Option<TelemetryEvent> {
     })
 }
 
-fn parse_otlp_metrics(_body: &[u8]) -> Result<Vec<TelemetryEvent>, Box<dyn std::error::Error>> {
+fn parse_otlp_metrics(_body: &[u8]) -> Result<Vec<TelemetryEvent>, Box<dyn std::error::Error + Send + Sync>> {
     // Similar to parse_otlp_logs, but for metrics
     // For now, we'll just return empty to keep it simple
     Ok(Vec::new())

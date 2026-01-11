@@ -15,9 +15,7 @@
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
+      "icons/128x128@2x.png"
     ],
     "macOS": {
       "minimumSystemVersion": "10.15"
@@ -27,10 +25,10 @@
     "windows": [
       {
         "title": "AgentTopbar",
-        "width": 300,
-        "height": 32,
-        "minWidth": 300,
-        "minHeight": 32,
+        "width": 400,
+        "height": 200,
+        "minWidth": 400,
+        "minHeight": 200,
         "resizable": false,
         "fullscreen": false,
         "decorations": false,
@@ -38,8 +36,6 @@
         "alwaysOnTop": true,
         "skipTaskbar": true,
         "center": false,
-        "x": 0,
-        "y": 0,
         "visible": true,
         "focus": false
       }
