@@ -1,35 +1,18 @@
-import { useTelemetryStore } from '@/stores/telemetryStore';
-import { Settings, Square, X } from 'lucide-react';
-import ToolCallList from './ToolCallList';
-import StatsDisplay from './StatsDisplay';
+import ScrollingText from "./ScrollingText";
 
 export default function ExpandedContent() {
-  const { stopServer, clearHistory } = useTelemetryStore();
-
-  const handleStop = async () => {
-    await stopServer();
-  };
-
-  const handleClose = () => {
-    // This will be handled by parent component's click handler
-  };
+  // Example texts - you can replace this with dynamic content
+  const texts = [
+    "欢迎使用 AgentTopbar",
+    "这是一个滚动文本展示组件",
+    "支持上下滚动动画",
+    "可以循环播放多条文案",
+    "文本会自动滚动显示",
+  ];
 
   return (
-    <div className="flex flex-col h-full p-4 gap-3">
-      {/* Header with controls */}
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-white">AgentTopbar</h2>
-        <div className="flex items-center gap-2">
-        </div>
-      </div>
-
-      {/* Recent tools section */}
-      <div className="flex-1 overflow-hidden">
-        <h3 className="text-xs font-medium text-gray-400 mb-2">Recent Tools</h3>
-        <ToolCallList />
-      </div>
-
-      {/* Stats footer */}
+    <div className="h-full w-full">
+      <ScrollingText texts={texts} speed={0.25} direction="up" />
     </div>
   );
 }
